@@ -1,5 +1,46 @@
 # React + TypeScript + Vite
 
+## Connect to the Go backend
+
+This frontend is wired to the backend endpoints:
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/users/profile`
+- `PUT /api/v1/users/profile`
+- `DELETE /api/v1/users/profile`
+- `GET /api/v1/users`
+
+### Development (recommended)
+
+By default, Vite proxies `/api/*` to `http://localhost:8080` (see `vite.config.ts`).
+
+1. Start backend on port `8080`
+2. Start frontend:
+
+```bash
+npm install
+npm run dev
+```
+
+Then the app can call `/api/v1/...` without CORS issues.
+
+### Custom API base URL (optional)
+
+If you want to call the backend directly (no proxy), set:
+
+```bash
+# PowerShell
+$env:VITE_API_URL="http://localhost:8080"
+npm run dev
+```
+
+Or create a `.env.local` file:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
